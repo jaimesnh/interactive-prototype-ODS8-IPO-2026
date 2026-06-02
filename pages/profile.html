@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" data-theme="sunrise">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <title>Perfil - ODS 8</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="../css/main.css" />
+        <script src="https://unpkg.com/@phosphor-icons/web"></script>
+        <script src="../js/main.js" defer></script>
+    </head>
+    <body>
+        <div class="app" role="application" aria-label="Perfil" style="padding: 24px 18px 96px; gap: 16px; display: flex; flex-direction: column;">
+            <!-- Header de perfil -->
+            <header class="profile-header" style="padding: 0; margin: 0 -18px; padding: 0 18px 8px; border-bottom: none; position: static;">
+                <div class="avatar-container">
+                    <img src="https://i.pravatar.cc/150?img=44" alt="Alex Harrison" class="avatar" />
+                    <button class="edit-btn" aria-label="Editar perfil">
+                        <i class="ph-fill ph-pencil-simple"></i>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h1>Alex Harrison</h1>
+                    <p>Miembro desde julio de 2023</p>
+                </div>
+            </header>
+
+            <!-- Sección de Logros -->
+            <section class="achievements-section" style="padding: 0;">
+                <div class="section-header" style="padding: 0 4px;">
+                    <h2>Logros</h2>
+                    <button type="button" class="view-all" id="view-all-btn">Ver todos</button>
+                </div>
+                <div class="badges-grid">
+                    <div class="badge-item active">
+                        <div class="badge-icon bg-orange-light">
+                            <i class="ph-fill ph-medal text-orange"></i>
+                        </div>
+                        <span>APRENDIZ RÁPIDO</span>
+                    </div>
+                    <div class="badge-item active">
+                        <div class="badge-icon bg-orange-light">
+                            <i class="ph-fill ph-certificate text-orange"></i>
+                        </div>
+                        <span>7 DÍAS SEGUIDOS</span>
+                    </div>
+                    <div class="badge-item active">
+                        <div class="badge-icon bg-orange-light">
+                            <i class="ph-fill ph-sparkle text-orange"></i>
+                        </div>
+                        <span>PRO DEL CURSO</span>
+                    </div>
+                    <div class="badge-item locked">
+                        <div class="badge-icon bg-gray-light">
+                            <i class="ph-fill ph-lock-key text-gray"></i>
+                        </div>
+                        <span>MAESTRÍA</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuración de Accesibilidad -->
+            <section class="settings-card" style="margin: 0;">
+                <h3 class="card-title">CONFIGURACIÓN DE ACCESIBILIDAD</h3>
+                <ul class="settings-list">
+                    <li class="setting-item">
+                        <div class="setting-icon"><i class="ph-fill ph-moon"></i></div>
+                        <div class="setting-text">
+                            <h4>Modo oscuro / claro</h4>
+                            <p id="theme-mode-desc">Alterna entre tema oscuro y claro</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="high-contrast" />
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+                    <li class="setting-item setting-item-highlight" aria-label="Opción destacada: aumentar tamaño del texto">
+                        <div class="setting-icon"><i class="ph-bold ph-text-t"></i></div>
+                        <div class="setting-text">
+                            <h4>Aumentar tamaño del texto <span class="setting-badge">RECOMENDADO</span></h4>
+                            <p>Fuentes más grandes para leer mejor</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="large-text" />
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+                    <li class="setting-item">
+                        <div class="setting-icon"><i class="ph-fill ph-closed-captioning"></i></div>
+                        <div class="setting-text">
+                            <h4>Subtítulos</h4>
+                            <p>Activar subtítulos en todos los vídeos</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="subtitles" />
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+                    <li class="setting-item">
+                        <div class="setting-icon"><i class="ph-bold ph-vibrate"></i></div>
+                        <div class="setting-text">
+                            <h4>Vibración táctil</h4>
+                            <p>Respuesta háptica al interactuar</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="haptic" />
+                            <span class="slider"></span>
+                        </label>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Detalles de cuenta -->
+            <button type="button" class="action-card" id="account-details-btn" aria-label="Abrir detalles de la cuenta" style="margin: 0; width: 100%;">
+                <div class="action-left">
+                    <i class="ph ph-user"></i>
+                    <span>Detalles de la cuenta</span>
+                </div>
+                <i class="ph ph-caret-right text-light"></i>
+            </button>
+
+            <!-- Cerrar sesión -->
+            <button type="button" class="action-card danger" id="sign-out-btn" aria-label="Cerrar sesión" style="margin: 0; width: 100%;">
+                <div class="action-left">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Cerrar sesión</span>
+                </div>
+            </button>
+
+            <nav class="bottom-nav" aria-label="Principal">
+                <a href="feed.html" class="nav-item" aria-label="Inicio" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-label" data-i18n="nav.home">Inicio</span>
+                </a>
+                <a href="actions.html" class="nav-item" aria-label="Acción" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-label" data-i18n="nav.action">Acción</span>
+                </a>
+                <a href="challenges.html" class="nav-item" aria-label="Retos" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    <span class="nav-label" data-i18n="nav.challenges">Retos</span>
+                </a>
+                <button class="nav-item active" type="button" aria-label="Perfil" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">☺</span>
+                    <span class="nav-label" data-i18n="nav.profile">Perfil</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Modal: Todos los Logros -->
+        <div class="modal" id="achievements-modal" role="dialog" aria-modal="true" aria-labelledby="achievements-title" hidden>
+            <div class="modal-backdrop" data-close="achievements"></div>
+            <div class="modal-card" role="document">
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">Tu progreso</p>
+                        <h2 id="achievements-title">Todos los logros</h2>
+                    </div>
+                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="achievements">✕</button>
+                </div>
+                <div style="display: grid; gap: 12px; margin-top: 16px; max-height: 50vh; overflow-y: auto; padding-right: 8px">
+                    <div style="display: flex; gap: 16px; align-items: center; padding: 12px; background: var(--gray-light); border-radius: 16px">
+                        <div style="width: 48px; height: 48px; background: #fff4ec; color: var(--accent); border-radius: 12px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0">
+                            <i class="ph-fill ph-medal"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-size: 14px">Aprendiz Rápido</h4>
+                            <p class="muted" style="margin: 0; font-size: 12px">Completa 5 módulos en una semana.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: center; padding: 12px; background: var(--gray-light); border-radius: 16px">
+                        <div style="width: 48px; height: 48px; background: #fff4ec; color: var(--accent); border-radius: 12px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0">
+                            <i class="ph-fill ph-certificate"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-size: 14px">7 Días Seguidos</h4>
+                            <p class="muted" style="margin: 0; font-size: 12px">Inicia sesión 7 días consecutivos.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: center; padding: 12px; background: transparent; border: 1px dashed var(--border-color); border-radius: 16px; opacity: 0.6">
+                        <div style="width: 48px; height: 48px; background: var(--border-color); color: var(--text-muted); border-radius: 12px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0">
+                            <i class="ph-fill ph-lock-key"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-size: 14px">Maestría</h4>
+                            <p class="muted" style="margin: 0; font-size: 12px">Completa todos los retos avanzados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Detalles de la cuenta -->
+        <div class="modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" hidden>
+            <div class="modal-backdrop" data-close="account"></div>
+            <div class="modal-card" role="document">
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">Ajustes</p>
+                        <h2 id="account-title">Detalles de la cuenta</h2>
+                    </div>
+                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="account">✕</button>
+                </div>
+                <div style="display: grid; gap: 16px; margin-top: 16px">
+                    <div>
+                        <label class="eyebrow" style="display: block; margin-bottom: 6px">Nombre completo</label>
+                        <input type="text" value="Alex Harrison" style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main)" />
+                    </div>
+                    <div>
+                        <label class="eyebrow" style="display: block; margin-bottom: 6px">Correo electrónico</label>
+                        <input type="email" value="alex.harrison@example.com" style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main)" />
+                    </div>
+                    <button class="cta" id="save-account-btn" style="width: 100%; justify-content: center; margin-top: 8px">Guardar cambios</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="subtitles-banner" aria-live="polite">[Subtítulos activados] - Simulación de subtítulos activos.</div>
+    </body>
+</html>

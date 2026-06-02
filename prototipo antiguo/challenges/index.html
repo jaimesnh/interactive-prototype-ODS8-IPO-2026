@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es" data-theme="sunrise">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <title>Retos - ODS 8</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="styles.css" />
+        <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    </head>
+
+    <body>
+        <div class="app" role="application" aria-label="Retos">
+            <header class="app-header">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">🏆</div>
+                    <span class="brand-title" data-i18n="header.subtitle">Retos</span>
+                </div>
+                <div class="header-right">
+                    <div class="level">
+                        <span class="level-number" data-i18n="header.title">Nivel 12</span>
+                        <span class="level-status" data-i18n="header.status">Defensor Pro</span>
+                    </div>
+                    <button class="icon-button" type="button" aria-label="Notificaciones">
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="notif-dot" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content" id="main-content">
+                <section class="card hero" aria-labelledby="weekly-challenge">
+                    <div class="hero-badge" data-i18n="hero.badge">Reto semanal</div>
+                    <div class="hero-body">
+                        <div>
+                            <h2 id="weekly-challenge" data-i18n="hero.title">Green CEO</h2>
+                            <p class="muted" data-i18n="hero.description">Equilibra beneficio y planeta en este simulador inmersivo.</p>
+                        </div>
+                        <button class="cta" type="button" id="play-now">
+                            <span class="cta-icon" aria-hidden="true">▶</span>
+                            <span data-i18n="hero.cta">Jugar ahora</span>
+                        </button>
+                    </div>
+                    <div class="hero-glow" aria-hidden="true"></div>
+                </section>
+
+                <section class="card progress" aria-labelledby="progress-title">
+                    <div class="progress-header">
+                        <div>
+                            <p class="eyebrow" data-i18n="progress.label">Tu progreso</p>
+                            <h3 id="progress-title" aria-live="polite">
+                                <span id="xp-current">750</span> /
+                                <span id="xp-total">1000</span>
+                                <span class="unit">XP</span>
+                            </h3>
+                        </div>
+                        <button class="chip" type="button" id="bonus-xp" aria-pressed="false">
+                            <span data-i18n="progress.bonus">+250 XP para Oro</span>
+                        </button>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="750">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </section>
+
+                <section class="section" aria-labelledby="trivia-title">
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow" data-i18n="trivia.eyebrow">Hora de trivia</p>
+                            <h3 id="trivia-title" data-i18n="trivia.title">Leyes laborales</h3>
+                        </div>
+                        <button class="link" type="button" data-i18n="trivia.viewAll">Ver todo</button>
+                    </div>
+
+                    <div class="card quiz" role="group" aria-labelledby="question-title">
+                        <div class="quiz-meta">
+                            <span class="quiz-tag" data-i18n="trivia.title">Leyes laborales</span>
+                            <span class="quiz-counter" id="quiz-counter" aria-live="polite"></span>
+                        </div>
+                        <h4 id="question-title" data-i18n="trivia.question">¿Cuál es el máximo legal de horas semanales sin horas extra?</h4>
+                        <div class="answers" role="radiogroup" aria-describedby="answer-hint">
+                            <button class="answer" type="button" role="radio" aria-checked="false" data-answer="35"><span>35</span> <span class="muted">Horas</span></button>
+                            <button class="answer" type="button" role="radio" aria-checked="false" data-answer="40"><span>40</span> <span class="muted">Horas</span></button>
+                            <button class="answer" type="button" role="radio" aria-checked="false" data-answer="48"><span>48</span> <span class="muted">Horas</span></button>
+                        </div>
+                        <p id="answer-hint" class="hint" aria-live="polite"></p>
+                    </div>
+                    <button class="swipe" type="button" id="next-question" data-i18n="trivia.swipe">Desliza para la siguiente pregunta</button>
+                </section>
+
+                <section class="section" aria-labelledby="quickwins-title">
+                    <div class="section-header">
+                        <h3 id="quickwins-title" data-i18n="quickwins.title">Logros rápidos</h3>
+                    </div>
+
+                    <div class="card quickwins-card">
+                        <div class="quickwin-item featured">
+                            <div class="quickwin-icon" aria-hidden="true">
+                                <span>↗</span>
+                            </div>
+                            <div class="quickwin-body">
+                                <h4 data-i18n="quickwins.item1.title">Corre la voz</h4>
+                                <p class="muted" data-i18n="quickwins.item1.subtitle">Comparte tu puntuación de impacto</p>
+                            </div>
+                            <button class="quickwin-xp" type="button" data-xp="50">+50 XP</button>
+                        </div>
+                        <div class="quickwin-divider" aria-hidden="true"></div>
+                        <div class="quickwin-item subdued">
+                            <div class="quickwin-icon muted" aria-hidden="true">
+                                <span>✓</span>
+                            </div>
+                            <div class="quickwin-body">
+                                <h4 data-i18n="quickwins.item2.title">Check-in diario</h4>
+                                <p class="muted" data-i18n="quickwins.item2.subtitle">Completado hoy</p>
+                            </div>
+                            <span class="quickwin-claimed" data-i18n="quickwins.claimed">Reclamado</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <nav class="bottom-nav" aria-label="Principal">
+                <a href="../main-page/index.html" class="nav-item" aria-label="Inicio" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-label" data-i18n="nav.home">Inicio</span>
+                </a>
+                <a href="../actions and tools/index.html" class="nav-item" aria-label="Acción" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-label" data-i18n="nav.action">Acción</span>
+                </a>
+                <button class="nav-item active" type="button" aria-label="Retos" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    <span class="nav-label" data-i18n="nav.challenges">Retos</span>
+                </button>
+                <a href="../profile/index.html" class="nav-item" aria-label="Perfil" style="text-decoration: none">
+                    <span class="nav-icon" aria-hidden="true">☺</span>
+                    <span class="nav-label" data-i18n="nav.profile">Perfil</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- Panel de notificaciones -->
+        <div class="notif-panel" id="notif-panel" hidden role="dialog" aria-modal="true" aria-label="Notificaciones">
+            <div class="notif-backdrop" id="notif-backdrop"></div>
+            <div class="notif-card">
+                <div class="notif-header">
+                    <h3>Notificaciones</h3>
+                    <button class="icon-button" type="button" id="notif-close" aria-label="Cerrar notificaciones">✕</button>
+                </div>
+                <ul class="notif-list" role="list">
+                    <li class="notif-item unread" role="listitem">
+                        <span class="notif-icon" aria-hidden="true">🏆</span>
+                        <div class="notif-body">
+                            <p class="notif-text">¡Nuevo reto semanal disponible! <strong>Green CEO</strong></p>
+                            <p class="notif-time">Hace 2 horas</p>
+                        </div>
+                    </li>
+                    <li class="notif-item" role="listitem">
+                        <span class="notif-icon" aria-hidden="true">⭐</span>
+                        <div class="notif-body">
+                            <p class="notif-text">Conseguiste la insignia <strong>Primera trivia</strong></p>
+                            <p class="notif-time">Hace 1 día</p>
+                        </div>
+                    </li>
+                    <li class="notif-item" role="listitem">
+                        <span class="notif-icon" aria-hidden="true">📢</span>
+                        <div class="notif-body">
+                            <p class="notif-text">Tu amigo Alex también juega al ODS 8</p>
+                            <p class="notif-time">Hace 3 días</p>
+                        </div>
+                    </li>
+                    <li class="notif-item" role="listitem">
+                        <span class="notif-icon" aria-hidden="true">🎯</span>
+                        <div class="notif-body">
+                            <p class="notif-text">Completaste 3 trivias seguidas esta semana</p>
+                            <p class="notif-time">Hace 5 días</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Modal de leyes laborales -->
+        <div class="modal" id="laws-modal" role="dialog" aria-modal="true" aria-labelledby="laws-title" hidden>
+            <div class="modal-backdrop" id="laws-backdrop"></div>
+            <div class="modal-card laws-modal-card">
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">Referencia</p>
+                        <h2 id="laws-title">Leyes laborales</h2>
+                    </div>
+                    <button class="icon-button" type="button" id="laws-close" aria-label="Cerrar">✕</button>
+                </div>
+                <div class="laws-list">
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">ET</span>
+                            <h4>Estatuto de los Trabajadores</h4>
+                        </div>
+                        <p>Norma principal que regula la relación laboral. Recoge derechos como el salario mínimo, la jornada máxima de <strong>40 h/semana</strong> y el descanso mínimo de 12 h entre jornadas.</p>
+                        <a class="law-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener">Leer extracto en BOE ↗</a>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">SMI</span>
+                            <h4>Salario Mínimo Interprofesional</h4>
+                        </div>
+                        <p>Cantidad mínima que debe percibir cualquier trabajador. En 2025 se sitúa en <strong>1.184 €/mes</strong> en 14 pagas.</p>
+                        <a class="law-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-26152" target="_blank" rel="noopener">Leer extracto en BOE ↗</a>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">LRJS</span>
+                            <h4>Ley Reguladora de la Jurisdicción Social</h4>
+                        </div>
+                        <p>Establece el procedimiento para resolver conflictos laborales ante los tribunales. Protege al trabajador ante despidos improcedentes.</p>
+                        <a class="law-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936" target="_blank" rel="noopener">Leer extracto en BOE ↗</a>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">LPRL</span>
+                            <h4>Ley de Prevención de Riesgos Laborales</h4>
+                        </div>
+                        <p>Obliga a las empresas a garantizar la seguridad y salud de sus empleados mediante evaluaciones de riesgo y equipos de protección.</p>
+                        <a class="law-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292" target="_blank" rel="noopener">Leer extracto en BOE ↗</a>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">LOIMH</span>
+                            <h4>Ley de Igualdad entre Mujeres y Hombres</h4>
+                        </div>
+                        <p>Prohíbe la discriminación salarial por género y exige planes de igualdad en empresas de más de 50 trabajadores.</p>
+                        <a class="law-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115" target="_blank" rel="noopener">Leer extracto en BOE ↗</a>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-item-header">
+                            <span class="law-tag">TGSS</span>
+                            <h4>Seguridad Social</h4>
+                        </div>
+                        <p>Todo trabajador por cuenta ajena debe estar afiliado. Cubre incapacidad, desempleo, jubilación y maternidad/paternidad.</p>
+                        <a class="law-link" href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/Afiliacion/10549" target="_blank" rel="noopener">Leer más en Seg-Social.es ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="weekly-modal" role="dialog" aria-modal="true" aria-labelledby="weekly-title" hidden>
+            <div class="modal-backdrop" data-close="true"></div>
+            <div class="modal-card" role="document">
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">Reto semanal</p>
+                        <h2 id="weekly-title">Green CEO</h2>
+                    </div>
+                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="true">✕</button>
+                </div>
+                <p class="modal-text">Toma 3 decisiones rápidas. Cada una afecta a Planeta, Personas y Beneficio.</p>
+
+                <div class="meter-list">
+                    <div class="meter">
+                        <div class="meter-label">
+                            <span>Planeta</span>
+                            <span class="meter-value" id="meter-planet-value">50%</span>
+                        </div>
+                        <div class="meter-track" aria-hidden="true">
+                            <div class="meter-fill" id="meter-planet"></div>
+                        </div>
+                    </div>
+                    <div class="meter">
+                        <div class="meter-label">
+                            <span>Personas</span>
+                            <span class="meter-value" id="meter-people-value">50%</span>
+                        </div>
+                        <div class="meter-track" aria-hidden="true">
+                            <div class="meter-fill" id="meter-people"></div>
+                        </div>
+                    </div>
+                    <div class="meter">
+                        <div class="meter-label">
+                            <span>Beneficio</span>
+                            <span class="meter-value" id="meter-profit-value">50%</span>
+                        </div>
+                        <div class="meter-track" aria-hidden="true">
+                            <div class="meter-fill" id="meter-profit"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-step" id="sim-step">
+                    <p class="step-tag" id="sim-counter">Decision 1 de 3</p>
+                    <h3 class="step-title" id="sim-question">Cambias a proveedores con menor huella ambiental.</h3>
+                    <div class="step-actions" id="sim-actions">
+                        <button class="step-choice" type="button" data-impact="planet:12,people:6,profit:-8">Mantener el cambio</button>
+                        <button class="step-choice" type="button" data-impact="planet:-6,people:-4,profit:10">Volver al proveedor anterior</button>
+                    </div>
+                </div>
+
+                <div class="sim-result" id="sim-result" hidden>
+                    <h3>Resumen</h3>
+                    <p id="sim-summary">Has equilibrado los tres pilares con decisiones responsables.</p>
+                    <button class="cta" type="button" id="sim-claim">Reclamar +100 XP</button>
+                    <button class="step-choice" type="button" id="sim-reset">Reiniciar reto</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="levelup-overlay" id="levelup-overlay" hidden aria-live="assertive">
+            <div class="levelup-badge" role="status">
+                <span class="levelup-emoji">🎉</span>
+                <h3>¡Nivel completado!</h3>
+                <p>Has alcanzado el máximo de XP. ¡Eres un Defensor Pro!</p>
+            </div>
+        </div>
+
+        <script src="../global-a11y.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

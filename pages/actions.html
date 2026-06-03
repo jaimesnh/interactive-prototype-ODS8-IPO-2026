@@ -1,310 +1,332 @@
 <!doctype html>
 <html lang="es" data-theme="sunrise">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="color-scheme" content="light" />
-        <title>Acción - ODS 8</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="../css/main.css" />
-        <script src="https://unpkg.com/@phosphor-icons/web"></script>
-        <script src="../js/main.js" defer></script>
-    </head>
-    <body>
-        <div class="app" role="application" aria-label="Centro de Acción">
-            <header class="app-header">
-                <div class="brand">
-                    <div class="brand-icon" aria-hidden="true">⚡</div>
-                    <div class="brand-text">
-                        <span class="brand-title" data-i18n="header.title">El Conocimiento es Poder</span>
-                        <span class="brand-subtitle" data-i18n="header.subtitle">Empoderando tu vida laboral</span>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Acción - ODS 8</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="app" role="application" aria-label="Centro de Acción">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">⚡</div>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="header.title">El Conocimiento es Poder</span>
+                    <span class="brand-subtitle" data-i18n="header.subtitle">Empoderando tu vida laboral</span>
+                </div>
+            </div>
+            <button class="icon-button" type="button" aria-label="Notificaciones">
+                <i class="ph ph-bell" aria-hidden="true"></i>
+                <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+        </header>
+
+        <main class="content" id="main-content">
+            <!-- Búsqueda -->
+            <div class="search-bar" role="search">
+                <i class="ph ph-magnifying-glass search-icon" aria-hidden="true" id="search-icon"></i>
+                <input type="text" class="search-input" id="main-search-input"
+                    placeholder="Busca derechos, guías o empleos..." aria-label="Buscar derechos, guías o empleos"
+                    data-i18n-placeholder="search.placeholder" tabindex="0" />
+            </div>
+
+            <!-- Cabecera del Centro de Acción -->
+            <div class="section-header action-center-header">
+                <h2 class="section-title" data-i18n="actionCenter.title">Centro de Acción</h2>
+                <span class="tools-badge" data-i18n="actionCenter.tools">3 HERRAMIENTAS DISPONIBLES</span>
+            </div>
+
+            <!-- Tarjeta Tus Derechos -->
+            <section class="card rights-card" aria-labelledby="rights-title" aria-describedby="rights-image-alt">
+                <div class="rights-image" role="img"
+                    aria-label="Ilustración de derechos laborales y protección en el trabajo">
+                    <div class="rights-image-overlay"></div>
+                    <div class="rights-icon">⚡</div>
+                </div>
+                <div class="rights-body">
+                    <div class="rights-header">
+                        <h3 id="rights-title" data-i18n="rights.title">Tus Derechos</h3>
+                        <span class="badge essential" data-i18n="rights.badge">ESENCIAL</span>
+                    </div>
+                    <p id="rights-image-alt" class="sr-only" data-i18n="rights.imageAlt">Imagen simbólica sobre
+                        empoderamiento laboral para representar el acceso a derechos y recursos de protección.</p>
+                    <p class="muted" data-i18n="rights.description">Conoce tus derechos. Accede a guías sobre salario
+                        mínimo, descansos y contratos.</p>
+                    <button class="explore-btn" type="button" id="explore-guides">
+                        <span data-i18n="rights.cta">Explorar Guías</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Guía contra la Explotación -->
+            <section class="card alert-card" aria-labelledby="alert-title">
+                <div class="alert-icon" aria-hidden="true">
+                    <span>🛡️</span>
+                </div>
+                <div class="alert-body">
+                    <h3 id="alert-title" data-i18n="alert.title">Guía contra la Explotación</h3>
+                    <p data-i18n="alert.description">Identifica las señales. Aprende a detectar y denunciar abusos
+                        laborales de forma segura.</p>
+                    <button class="cta alert-cta" type="button" id="get-help">
+                        <span data-i18n="alert.cta">Obtener ayuda ahora</span>
+                    </button>
+                    <button class="text-alt-link" type="button" id="open-easy-read" data-i18n="alert.easyRead">Leer
+                        versión en texto fácil</button>
+                </div>
+            </section>
+
+            <!-- Bolsa de Empleo Segura -->
+            <section class="section" aria-labelledby="jobs-title">
+                <div class="section-header">
+                    <div class="jobs-header-left">
+                        <span class="jobs-icon" aria-hidden="true">💼</span>
+                        <h3 id="jobs-title" data-i18n="jobs.title">Bolsa de Empleo Segura</h3>
+                    </div>
+                    <button class="link" type="button" data-i18n="jobs.viewAll">Ver todo</button>
+                </div>
+
+                <div class="card jobs-card">
+                    <!-- Empleo 1 -->
+                    <div class="job-item" role="button" tabindex="0">
+                        <div class="job-avatar" style="background: #fce4ec"
+                            aria-label="Logotipo de la empresa contratante">
+                            <span style="color: #e91e63; font-weight: 700" aria-hidden="true">B</span>
+                        </div>
+                        <div class="job-info">
+                            <h4 data-i18n="jobs.job1.title">Barista</h4>
+                            <p class="muted" data-i18n="jobs.job1.details">Café Centro · Jornada completa</p>
+                        </div>
+                        <div class="job-meta">
+                            <span class="job-salary">18 €/h</span>
+                            <span class="job-tag verified" data-i18n="jobs.verified">VERIFICADO</span>
+                        </div>
+                    </div>
+
+                    <div class="job-divider" aria-hidden="true"></div>
+
+                    <!-- Empleo 2 -->
+                    <div class="job-item" role="button" tabindex="0">
+                        <div class="job-avatar" style="background: #fff3e0"
+                            aria-label="Logotipo de la empresa contratante">
+                            <span style="color: #e65100; font-weight: 700" aria-hidden="true">D</span>
+                        </div>
+                        <div class="job-info">
+                            <h4 data-i18n="jobs.job2.title">Repartidor</h4>
+                            <p class="muted" data-i18n="jobs.job2.details">Local Express · Flexible</p>
+                        </div>
+                        <div class="job-meta">
+                            <span class="job-salary">22 €/h</span>
+                            <span class="job-tag new" data-i18n="jobs.new">NUEVO</span>
+                        </div>
                     </div>
                 </div>
-                <button class="icon-button" type="button" aria-label="Notificaciones">
-                    <i class="ph ph-bell" aria-hidden="true"></i>
-                    <span class="notif-dot" aria-hidden="true"></span>
-                </button>
-            </header>
+            </section>
 
-            <main class="content" id="main-content">
-                <!-- Búsqueda -->
-                <div class="search-bar" role="search">
-                    <span class="search-icon" aria-hidden="true">🔍</span>
-                    <input type="text" class="search-input" placeholder="Busca derechos, guías o empleos..." aria-label="Buscar derechos, guías o empleos" data-i18n-placeholder="search.placeholder" />
-                </div>
+            <!-- Banner de Consejo -->
+            <section class="tip-banner" aria-label="Tip">
+                <div class="tip-icon" aria-hidden="true">💡</div>
+                <p class="tip-text" data-i18n="tip.text"><strong>Consejo:</strong> Guarda siempre una copia de tu
+                    contrato firmado en un entorno externo seguro (ej. tu propio Google Drive o un disco cifrado), para
+                    proteger tu privacidad.</p>
+            </section>
+        </main>
 
-                <!-- Cabecera del Centro de Acción -->
-                <div class="section-header action-center-header">
-                    <h2 class="section-title" data-i18n="actionCenter.title">Centro de Acción</h2>
-                    <span class="tools-badge" data-i18n="actionCenter.tools">3 HERRAMIENTAS DISPONIBLES</span>
-                </div>
+        <nav class="bottom-nav" aria-label="Principal">
+            <a href="feed.html" class="nav-item" aria-label="Inicio" style="text-decoration: none">
+                <span class="nav-icon" aria-hidden="true"><i class="ph ph-house"></i></span>
+                <span class="nav-label" data-i18n="nav.home">Inicio</span>
+            </a>
+            <button class="nav-item active" type="button" aria-label="Acción" aria-current="page">
+                <span class="nav-icon" aria-hidden="true"><i class="ph ph-briefcase"></i></span>
+                <span class="nav-label" data-i18n="nav.action">Acción</span>
+            </button>
+            <a href="challenges.html" class="nav-item" aria-label="Retos" style="text-decoration: none">
+                <span class="nav-icon" aria-hidden="true"><i class="ph ph-target"></i></span>
+                <span class="nav-label" data-i18n="nav.challenges">Retos</span>
+            </a>
+            <a href="profile.html" class="nav-item" aria-label="Perfil" style="text-decoration: none">
+                <span class="nav-icon" aria-hidden="true"><i class="ph ph-user"></i></span>
+                <span class="nav-label" data-i18n="nav.profile">Perfil</span>
+            </a>
+        </nav>
+    </div>
 
-                <!-- Tarjeta Tus Derechos -->
-                <section class="card rights-card" aria-labelledby="rights-title" aria-describedby="rights-image-alt">
-                    <div class="rights-image" role="img" aria-label="Ilustración de derechos laborales y protección en el trabajo">
-                        <div class="rights-image-overlay"></div>
-                        <div class="rights-icon">⚡</div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Panel de notificaciones -->
+    <div class="notif-panel" id="notif-panel" hidden role="dialog" aria-modal="true" aria-label="Notificaciones">
+        <div class="notif-backdrop" id="notif-backdrop"></div>
+        <div class="notif-card">
+            <div class="notif-header">
+                <h3>Notificaciones</h3>
+                <button class="icon-button" type="button" id="notif-close" aria-label="Cerrar notificaciones">✕</button>
+            </div>
+            <ul class="notif-list" role="list">
+                <li class="notif-item unread" role="listitem">
+                    <span class="notif-icon" aria-hidden="true">🏆</span>
+                    <div class="notif-body">
+                        <p class="notif-text">¡Nuevo reto semanal disponible! <strong>Green CEO</strong></p>
+                        <p class="notif-time">Hace 2 horas</p>
                     </div>
-                    <div class="rights-body">
-                        <div class="rights-header">
-                            <h3 id="rights-title" data-i18n="rights.title">Tus Derechos</h3>
-                            <span class="badge essential" data-i18n="rights.badge">ESENCIAL</span>
-                        </div>
-                        <p id="rights-image-alt" class="sr-only" data-i18n="rights.imageAlt">Imagen simbólica sobre empoderamiento laboral para representar el acceso a derechos y recursos de protección.</p>
-                        <p class="muted" data-i18n="rights.description">Conoce tus derechos. Accede a guías sobre salario mínimo, descansos y contratos.</p>
-                        <button class="explore-btn" type="button" id="explore-guides">
-                            <span data-i18n="rights.cta">Explorar Guías</span>
-                            <span aria-hidden="true">→</span>
-                        </button>
+                </li>
+                <li class="notif-item" role="listitem">
+                    <span class="notif-icon" aria-hidden="true">⭐</span>
+                    <div class="notif-body">
+                        <p class="notif-text">Conseguiste la insignia <strong>Primera trivia</strong></p>
+                        <p class="notif-time">Hace 1 día</p>
                     </div>
-                </section>
-
-                <!-- Guía contra la Explotación -->
-                <section class="card alert-card" aria-labelledby="alert-title">
-                    <div class="alert-icon" aria-hidden="true">
-                        <span>🛡️</span>
+                </li>
+                <li class="notif-item" role="listitem">
+                    <span class="notif-icon" aria-hidden="true">📢</span>
+                    <div class="notif-body">
+                        <p class="notif-text">Tu amigo Alex también juega al ODS 8</p>
+                        <p class="notif-time">Hace 3 días</p>
                     </div>
-                    <div class="alert-body">
-                        <h3 id="alert-title" data-i18n="alert.title">Guía contra la Explotación</h3>
-                        <p data-i18n="alert.description">Identifica las señales. Aprende a detectar y denunciar abusos laborales de forma segura.</p>
-                        <button class="cta alert-cta" type="button" id="get-help">
-                            <span data-i18n="alert.cta">Obtener ayuda ahora</span>
-                        </button>
-                        <button class="text-alt-link" type="button" id="open-easy-read" data-i18n="alert.easyRead">Leer versión en texto fácil</button>
+                </li>
+                <li class="notif-item" role="listitem">
+                    <span class="notif-icon" aria-hidden="true">🎯</span>
+                    <div class="notif-body">
+                        <p class="notif-text">Completaste 3 trivias seguidas esta semana</p>
+                        <p class="notif-time">Hace 5 días</p>
                     </div>
-                </section>
-
-                <!-- Bolsa de Empleo Segura -->
-                <section class="section" aria-labelledby="jobs-title">
-                    <div class="section-header">
-                        <div class="jobs-header-left">
-                            <span class="jobs-icon" aria-hidden="true">💼</span>
-                            <h3 id="jobs-title" data-i18n="jobs.title">Bolsa de Empleo Segura</h3>
-                        </div>
-                        <button class="link" type="button" data-i18n="jobs.viewAll">Ver todo</button>
-                    </div>
-
-                    <div class="card jobs-card">
-                        <!-- Empleo 1 -->
-                        <div class="job-item" role="listitem">
-                            <div class="job-avatar" style="background: #fce4ec">
-                                <span style="color: #e91e63; font-weight: 700">B</span>
-                            </div>
-                            <div class="job-info">
-                                <h4 data-i18n="jobs.job1.title">Barista</h4>
-                                <p class="muted" data-i18n="jobs.job1.details">Café Centro · Jornada completa</p>
-                            </div>
-                            <div class="job-meta">
-                                <span class="job-salary">$18/hr</span>
-                                <span class="job-tag verified" data-i18n="jobs.verified">VERIFICADO</span>
-                            </div>
-                        </div>
-
-                        <div class="job-divider" aria-hidden="true"></div>
-
-                        <!-- Empleo 2 -->
-                        <div class="job-item" role="listitem">
-                            <div class="job-avatar" style="background: #fff3e0">
-                                <span style="color: #e65100; font-weight: 700">D</span>
-                            </div>
-                            <div class="job-info">
-                                <h4 data-i18n="jobs.job2.title">Repartidor</h4>
-                                <p class="muted" data-i18n="jobs.job2.details">Local Express · Flexible</p>
-                            </div>
-                            <div class="job-meta">
-                                <span class="job-salary">$22/hr</span>
-                                <span class="job-tag new" data-i18n="jobs.new">NUEVO</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Banner de Consejo -->
-                <section class="tip-banner" aria-label="Tip">
-                    <div class="tip-icon" aria-hidden="true">💡</div>
-                    <p class="tip-text" data-i18n="tip.text"><strong>Consejo:</strong> Guarda siempre una copia de tu contrato firmado en un lugar seguro. Usa nuestra herramienta «Vault» para guardar fotos.</p>
-                </section>
-            </main>
-
-            <nav class="bottom-nav" aria-label="Principal">
-                <a href="feed.html" class="nav-item" aria-label="Inicio" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
-                    <span class="nav-label" data-i18n="nav.home">Inicio</span>
-                </a>
-                <button class="nav-item active" type="button" aria-label="Acción" aria-current="page">
-                    <span class="nav-icon" aria-hidden="true">◎</span>
-                    <span class="nav-label" data-i18n="nav.action">Acción</span>
-                </button>
-                <a href="challenges.html" class="nav-item" aria-label="Retos" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">◉</span>
-                    <span class="nav-label" data-i18n="nav.challenges">Retos</span>
-                </a>
-                <a href="profile.html" class="nav-item" aria-label="Perfil" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">☺</span>
-                    <span class="nav-label" data-i18n="nav.profile">Perfil</span>
-                </a>
-            </nav>
+                </li>
+            </ul>
         </div>
+    </div>
 
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-        <!-- Panel de notificaciones -->
-        <div class="notif-panel" id="notif-panel" hidden role="dialog" aria-modal="true" aria-label="Notificaciones">
-            <div class="notif-backdrop" id="notif-backdrop"></div>
-            <div class="notif-card">
-                <div class="notif-header">
-                    <h3>Notificaciones</h3>
-                    <button class="icon-button" type="button" id="notif-close" aria-label="Cerrar notificaciones">✕</button>
+    <!-- Modal: Guías de Derechos -->
+    <div class="modal" id="guides-modal" role="dialog" aria-modal="true" aria-labelledby="guides-title" hidden>
+        <div class="modal-backdrop" data-close="guides"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <h2 id="guides-title">Guías de Derechos</h2>
+                <button class="icon-button" type="button" aria-label="Cerrar" data-close="guides">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="guide-item">
+                    <h3>💰 Salario Mínimo</h3>
+                    <p>El salario mínimo interprofesional (SMI) en España es la cantidad mínima que un empleador debe
+                        pagar por hora trabajada. Se actualiza anualmente.</p>
                 </div>
-                <ul class="notif-list" role="list">
-                    <li class="notif-item unread" role="listitem">
-                        <span class="notif-icon" aria-hidden="true">🏆</span>
-                        <div class="notif-body">
-                            <p class="notif-text">¡Nuevo reto semanal disponible! <strong>Green CEO</strong></p>
-                            <p class="notif-time">Hace 2 horas</p>
-                        </div>
-                    </li>
-                    <li class="notif-item" role="listitem">
-                        <span class="notif-icon" aria-hidden="true">⭐</span>
-                        <div class="notif-body">
-                            <p class="notif-text">Conseguiste la insignia <strong>Primera trivia</strong></p>
-                            <p class="notif-time">Hace 1 día</p>
-                        </div>
-                    </li>
-                    <li class="notif-item" role="listitem">
-                        <span class="notif-icon" aria-hidden="true">📢</span>
-                        <div class="notif-body">
-                            <p class="notif-text">Tu amigo Alex también juega al ODS 8</p>
-                            <p class="notif-time">Hace 3 días</p>
-                        </div>
-                    </li>
-                    <li class="notif-item" role="listitem">
-                        <span class="notif-icon" aria-hidden="true">🎯</span>
-                        <div class="notif-body">
-                            <p class="notif-text">Completaste 3 trivias seguidas esta semana</p>
-                            <p class="notif-time">Hace 5 días</p>
-                        </div>
-                    </li>
+                <div class="guide-item">
+                    <h3>⏰ Horario de Trabajo</h3>
+                    <p>En España, la jornada máxima es de 40 horas semanales. Tu empleador debe respetar descansos de 12
+                        horas entre jornadas.</p>
+                </div>
+                <div class="guide-item">
+                    <h3>📜 Tipos de Contrato</h3>
+                    <p>Los contratos pueden ser indefinidos, temporales, prácticas o aprendizaje. Revisa bien el tuyo
+                        antes de firmar.</p>
+                </div>
+                <div class="guide-item">
+                    <h3>🏖️ Vacaciones y Descansos</h3>
+                    <p>Tienes derecho a 30 días de vacaciones pagadas anuales como mínimo. También derecho a descanso
+                        semanal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Recursos de Ayuda -->
+    <div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+        <div class="modal-backdrop" data-close="help"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <h2 id="help-title">Recursos de Ayuda</h2>
+                <button class="icon-button" type="button" aria-label="Cerrar" data-close="help">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="help-item">
+                    <h3>🆘 Inspección de Trabajo</h3>
+                    <p><strong>Teléfono:</strong> 012 (Opción 5)<br /><strong>Web:</strong>
+                        www.inspgg.es/itss<br />Denuncias anónimas de abusos laborales.</p>
+                </div>
+                <div class="help-item">
+                    <h3>⚖️ Sindicatos</h3>
+                    <p>Organizaciones que defienden derechos laborales:<br />• CCOO<br />• UGT<br />• USO</p>
+                </div>
+                <div class="help-item">
+                    <h3>📞 Línea de Atención</h3>
+                    <p><strong>Horario:</strong> De lunes a viernes, 9:00 - 18:00<br />Atención en español, inglés y
+                        árabe.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Lectura Fácil -->
+    <div class="modal" id="easy-read-modal" role="dialog" aria-modal="true" aria-labelledby="easy-read-title" hidden>
+        <div class="modal-backdrop" data-close="easy-read"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <h2 id="easy-read-title">Versión en Lectura Fácil</h2>
+                <button class="icon-button" type="button" aria-label="Cerrar" data-close="easy-read">✕</button>
+            </div>
+            <div class="modal-content easy-read-content">
+                <h3>¿Qué es la explotación laboral?</h3>
+                <p>Es cuando un jefe te trata mal en el trabajo.</p>
+
+                <h3>Señales de alerta:</h3>
+                <ul>
+                    <li>✓ Te pagan menos de lo acordado</li>
+                    <li>✓ Te obligan a trabajar más horas</li>
+                    <li>✓ No tienes contrato escrito</li>
+                    <li>✓ Te insultan o humillan</li>
+                    <li>✓ No te dejan descansar</li>
                 </ul>
+
+                <h3>¿Qué puedes hacer?</h3>
+                <p><strong>1.</strong> Habla con tu jefe o un compañero de confianza.</p>
+                <p><strong>2.</strong> Guarda pruebas (mensajes, contratos).</p>
+                <p><strong>3.</strong> Llama a un sindicato o a la Inspección de Trabajo.</p>
+                <p><strong>4.</strong> No estás solo. Existen leyes que te protegen.</p>
             </div>
         </div>
+    </div>
 
-        <!-- Modal: Guías de Derechos -->
-        <div class="modal" id="guides-modal" role="dialog" aria-modal="true" aria-labelledby="guides-title" hidden>
-            <div class="modal-backdrop" data-close="guides"></div>
-            <div class="modal-card" role="document">
-                <div class="modal-header">
-                    <h2 id="guides-title">Guías de Derechos</h2>
-                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="guides">✕</button>
-                </div>
-                <div class="modal-content">
-                    <div class="guide-item">
-                        <h3>💰 Salario Mínimo</h3>
-                        <p>El salario mínimo interprofesional (SMI) en España es la cantidad mínima que un empleador debe pagar por hora trabajada. Se actualiza anualmente.</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>⏰ Horario de Trabajo</h3>
-                        <p>En España, la jornada máxima es de 40 horas semanales. Tu empleador debe respetar descansos de 12 horas entre jornadas.</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>📜 Tipos de Contrato</h3>
-                        <p>Los contratos pueden ser indefinidos, temporales, prácticas o aprendizaje. Revisa bien el tuyo antes de firmar.</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>🏖️ Vacaciones y Descansos</h3>
-                        <p>Tienes derecho a 30 días de vacaciones pagadas anuales como mínimo. También derecho a descanso semanal.</p>
-                    </div>
-                </div>
+    <!-- Modal: Bolsa de Trabajo Completa -->
+    <div class="modal" id="jobs-modal" role="dialog" aria-modal="true" aria-labelledby="jobs-modal-title" hidden>
+        <div class="modal-backdrop" data-close="jobs"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <h2 id="jobs-modal-title">Bolsa de Empleo Segura</h2>
+                <button class="icon-button" type="button" aria-label="Cerrar" data-close="jobs">✕</button>
+            </div>
+            <div class="modal-content jobs-list" role="list" id="jobs-list">
+                <!-- Empleos dinámicamente insertados por JS -->
             </div>
         </div>
+    </div>
 
-        <!-- Modal: Recursos de Ayuda -->
-        <div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
-            <div class="modal-backdrop" data-close="help"></div>
-            <div class="modal-card" role="document">
-                <div class="modal-header">
-                    <h2 id="help-title">Recursos de Ayuda</h2>
-                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="help">✕</button>
-                </div>
-                <div class="modal-content">
-                    <div class="help-item">
-                        <h3>🆘 Inspección de Trabajo</h3>
-                        <p><strong>Teléfono:</strong> 012 (Opción 5)<br /><strong>Web:</strong> www.inspgg.es/itss<br />Denuncias anónimas de abusos laborales.</p>
-                    </div>
-                    <div class="help-item">
-                        <h3>⚖️ Sindicatos</h3>
-                        <p>Organizaciones que defienden derechos laborales:<br />• CCOO<br />• UGT<br />• USO</p>
-                    </div>
-                    <div class="help-item">
-                        <h3>📞 Línea de Atención</h3>
-                        <p><strong>Horario:</strong> De lunes a viernes, 9:00 - 18:00<br />Atención en español, inglés y árabe.</p>
-                    </div>
-                </div>
+    <!-- Modal: Detalles de Empleo -->
+    <div class="modal" id="job-detail-modal" role="dialog" aria-modal="true" aria-labelledby="job-detail-title" hidden>
+        <div class="modal-backdrop" data-close="job-detail"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <h2 id="job-detail-title" style="margin: 0">Detalles del Empleo</h2>
+                <button class="icon-button" type="button" aria-label="Cerrar" data-close="job-detail">✕</button>
+            </div>
+            <div class="modal-content" id="job-detail-content">
+                <!-- Detalles dinámicos -->
+            </div>
+            <div style="padding: 20px; border-top: 1px solid #f0f0f0; display: flex; gap: 12px">
+                <button class="cta" style="flex: 1; justify-content: center;" id="apply-job-btn" type="button">Solicitar</button>
+                <button class="text-alt-link" type="button" id="back-to-jobs-btn">Volver</button>
             </div>
         </div>
+    </div>
+</body>
 
-        <!-- Modal: Lectura Fácil -->
-        <div class="modal" id="easy-read-modal" role="dialog" aria-modal="true" aria-labelledby="easy-read-title" hidden>
-            <div class="modal-backdrop" data-close="easy-read"></div>
-            <div class="modal-card" role="document">
-                <div class="modal-header">
-                    <h2 id="easy-read-title">Versión en Lectura Fácil</h2>
-                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="easy-read">✕</button>
-                </div>
-                <div class="modal-content easy-read-content">
-                    <h3>¿Qué es la explotación laboral?</h3>
-                    <p>Es cuando un jefe te trata mal en el trabajo.</p>
-
-                    <h3>Señales de alerta:</h3>
-                    <ul>
-                        <li>✓ Te pagan menos de lo acordado</li>
-                        <li>✓ Te obligan a trabajar más horas</li>
-                        <li>✓ No tienes contrato escrito</li>
-                        <li>✓ Te insultan o humillan</li>
-                        <li>✓ No te dejan descansar</li>
-                    </ul>
-
-                    <h3>¿Qué puedes hacer?</h3>
-                    <p><strong>1.</strong> Habla con tu jefe o un compañero de confianza.</p>
-                    <p><strong>2.</strong> Guarda pruebas (mensajes, contratos).</p>
-                    <p><strong>3.</strong> Llama a un sindicato o a la Inspección de Trabajo.</p>
-                    <p><strong>4.</strong> No estás solo. Existen leyes que te protegen.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Modal: Bolsa de Trabajo Completa -->
-        <div class="modal" id="jobs-modal" role="dialog" aria-modal="true" aria-labelledby="jobs-modal-title" hidden>
-            <div class="modal-backdrop" data-close="jobs"></div>
-            <div class="modal-card" role="document">
-                <div class="modal-header">
-                    <h2 id="jobs-modal-title">Bolsa de Empleo Segura</h2>
-                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="jobs">✕</button>
-                </div>
-                <div class="modal-content jobs-list" role="list" id="jobs-list">
-                    <!-- Empleos dinámicamente insertados por JS -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Modal: Detalles de Empleo -->
-        <div class="modal" id="job-detail-modal" role="dialog" aria-modal="true" aria-labelledby="job-detail-title" hidden>
-            <div class="modal-backdrop" data-close="job-detail"></div>
-            <div class="modal-card" role="document">
-                <div class="modal-header">
-                    <h2 id="job-detail-title" style="margin: 0"></h2>
-                    <button class="icon-button" type="button" aria-label="Cerrar" data-close="job-detail">✕</button>
-                </div>
-                <div class="modal-content" id="job-detail-content">
-                    <!-- Detalles dinámicos -->
-                </div>
-                <div style="padding: 20px; border-top: 1px solid #f0f0f0; display: flex; gap: 12px">
-                    <button class="cta" style="flex: 1" id="apply-job-btn" type="button">Solicitar</button>
-                    <button class="text-alt-link" type="button" id="back-to-jobs-btn">Volver</button>
-                </div>
-            </div>
-        </div>
-    </body>
 </html>

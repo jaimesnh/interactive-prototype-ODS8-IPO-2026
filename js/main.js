@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const i18n = {
         es: {
-            "header.title": "Knowledge is Power",
+            "header.title": "El conocimiento es poder",
             "header.subtitle": "Potenciando tu vida laboral",
             "search.placeholder": "Buscar derechos, guías o empleos...",
             "actionCenter.title": "Centro de Acción",
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "jobs.job2.details": "Local Express · Flexible",
             "jobs.verified": "VERIFICADO",
             "jobs.new": "NUEVO",
-            "tip.text": 'Consejo: Guarda siempre una copia de tu contrato firmado en un lugar seguro. Usa nuestra herramienta «Vault» para guardar fotos.',
+            "tip.text": "Consejo: Guarda siempre una copia de tu contrato firmado en un entorno externo seguro (ej. tu propio Google Drive o un disco cifrado), para proteger tu privacidad.",
             "nav.home": "Inicio",
             "nav.action": "Acción",
             "nav.challenges": "Retos",
@@ -61,9 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "toast.help": "Redirigiendo a recursos de ayuda...",
             "toast.guides": "Abriendo guías de derechos...",
             "toast.easyRead": "Abriendo guía en lectura fácil y formato compatible con lector de pantalla...",
-            "quiz.title": "Leyes laborales",
-            "quiz.question": "¿Cuál es el máximo legal de horas semanales sin horas extra?",
-            "quiz.swipe": "Desliza para la siguiente pregunta",
+            "cuestionario.title": "Leyes laborales",
+            "cuestionario.question": "¿Cuál es el máximo legal de horas semanales sin horas extra?",
+            "cuestionario.swipe": "Desliza para la siguiente pregunta",
         },
         en: {
             "header.title": "Knowledge is Power",
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "jobs.job2.details": "Local Express · Flexible",
             "jobs.verified": "VERIFIED",
             "jobs.new": "NEW",
-            "tip.text": 'Tip: Always keep a copy of your signed contract in a safe place. Use our «Vault» tool to store photos of it.',
+            "tip.text": "Tip: Always keep a copy of your signed contract in a secure external environment (e.g. your own Google Drive or an encrypted disk), to protect your privacy.",
             "nav.home": "Home",
             "nav.action": "Action",
             "nav.challenges": "Challenges",
@@ -96,9 +96,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "toast.help": "Redirecting to help resources...",
             "toast.guides": "Opening rights guides...",
             "toast.easyRead": "Opening easy-read guide and screen-reader friendly format...",
-            "quiz.title": "Labor Laws",
-            "quiz.question": "What is the maximum legal working hours per week without overtime?",
-            "quiz.swipe": "Swipe for next question",
+            "cuestionario.title": "Labor Laws",
+            "cuestionario.question": "What is the maximum legal working hours per week without overtime?",
+            "cuestionario.swipe": "Swipe for next question",
         },
     };
 
@@ -207,10 +207,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const active = Object.keys(map).find((key) => map[key].some((part) => pathname.includes(part))) || page;
         refs.navItems.forEach((item) => {
             const href = (item.getAttribute("href") || "").toLowerCase();
-            const isActive = (active === "feed" && (href.includes("feed.html") || href.includes("main-page/index.html"))) ||
-                (active === "actions" && href.includes("actions.html")) ||
-                (active === "challenges" && href.includes("challenges.html")) ||
-                (active === "profile" && href.includes("profile.html"));
+            const label = (item.getAttribute("aria-label") || "").toLowerCase();
+            const isActive = (active === "feed" && (href.includes("feed.html") || href.includes("main-page") || label === "inicio")) ||
+                (active === "actions" && (href.includes("actions.html") || label === "acción")) ||
+                (active === "challenges" && (href.includes("challenges.html") || label === "retos")) ||
+                (active === "profile" && (href.includes("profile.html") || label === "perfil"));
             item.classList.toggle("active", isActive);
             if (isActive) item.setAttribute("aria-current", "page"); else item.removeAttribute("aria-current");
         });
@@ -325,7 +326,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         shareButtons.forEach((button) => button.addEventListener("click", () => showToast("Historia compartida")));
-        playButtons.forEach((button) => button.addEventListener("click", () => showToast("Reproduciendo historia. Tienes transcripción disponible.")));
         sideActions.forEach((button) => button.addEventListener("click", () => showToast(`${button.getAttribute("aria-label") || "Acción"} registrado`)));
 
         mediaAltButton?.addEventListener("click", openMediaAlt);
@@ -334,6 +334,186 @@ document.addEventListener("DOMContentLoaded", () => {
         mediaAltPanel?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMediaAlt(); });
 
         quizButton?.addEventListener("click", () => withSpinner(() => { window.location.href = "challenges.html"; }));
+
+        /* ── Gráfico interactivo: tooltips ──────────────────────────── */
+        const chartWrap = document.getElementById("chart-wrap");
+        const chartTooltip = document.getElementById("chart-tooltip");
+        const chartNodes = document.querySelectorAll(".chart-node");
+        const tooltipDay = chartTooltip?.querySelector(".chart-tooltip-day");
+        const tooltipValue = chartTooltip?.querySelector(".chart-tooltip-value");
+
+        function showChartTooltip(node) {
+            if (!chartTooltip || !chartWrap) return;
+            const day = node.getAttribute("data-day");
+            const value = node.getAttribute("data-value");
+            tooltipDay.textContent = day;
+            tooltipValue.textContent = value + "%";
+            const svgRect = chartWrap.querySelector("svg").getBoundingClientRect();
+            const wrapRect = chartWrap.getBoundingClientRect();
+            const cx = parseFloat(node.getAttribute("cx"));
+            const cy = parseFloat(node.getAttribute("cy"));
+            const viewBox = chartWrap.querySelector("svg").viewBox.baseVal;
+            const scaleX = svgRect.width / viewBox.width;
+            const scaleY = svgRect.height / viewBox.height;
+            const posX = (cx * scaleX) + (svgRect.left - wrapRect.left);
+            const posY = (cy * scaleY) + (svgRect.top - wrapRect.top);
+            chartTooltip.style.left = posX + "px";
+            chartTooltip.style.top = posY + "px";
+            chartTooltip.classList.add("visible");
+            chartTooltip.setAttribute("aria-hidden", "false");
+        }
+
+        function hideChartTooltip() {
+            if (!chartTooltip) return;
+            chartTooltip.classList.remove("visible");
+            chartTooltip.setAttribute("aria-hidden", "true");
+        }
+
+        chartNodes.forEach((node) => {
+            node.addEventListener("mouseenter", () => showChartTooltip(node));
+            node.addEventListener("mouseleave", hideChartTooltip);
+            node.addEventListener("focus", () => showChartTooltip(node));
+            node.addEventListener("blur", hideChartTooltip);
+            node.addEventListener("click", () => {
+                const day = node.getAttribute("data-day");
+                const value = node.getAttribute("data-value");
+                showToast(`${day}: ${value}% desempleo juvenil`);
+            });
+        });
+
+        /* ── Conmutador Gráfico / Tabla ─────────────────────────────── */
+        const toggleButtons = document.querySelectorAll(".chart-view-toggle .toggle-btn");
+        const chartDays = document.getElementById("chart-days");
+        const trendTable = document.getElementById("trend-table");
+        const trendAlt = document.getElementById("trend-alt");
+
+        toggleButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const view = btn.getAttribute("data-view");
+                toggleButtons.forEach((b) => {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-checked", "false");
+                });
+                btn.classList.add("active");
+                btn.setAttribute("aria-checked", "true");
+
+                if (view === "table") {
+                    if (chartWrap) chartWrap.hidden = true;
+                    if (chartDays) chartDays.hidden = true;
+                    if (trendTable) trendTable.hidden = false;
+                    if (trendAlt) trendAlt.textContent = "Mostrando datos en formato tabla.";
+                    showToast("Vista cambiada a tabla de datos");
+                } else {
+                    if (chartWrap) chartWrap.hidden = false;
+                    if (chartDays) chartDays.hidden = false;
+                    if (trendTable) trendTable.hidden = true;
+                    if (trendAlt) trendAlt.textContent = "Resumen del gráfico: la tasa de desempleo juvenil muestra una bajada general del 2.4 por ciento durante esta semana, con una leve subida intermedia y cierre en su punto más bajo.";
+                    showToast("Vista cambiada a gráfico");
+                }
+            });
+        });
+
+        /* ── Subtítulos sincronizados en historias ──────────────────── */
+        const subtitleData = {
+            1: [
+                "«Antes me costaba conseguir entrevistas...»",
+                "«Aprendí herramientas de IA para mejorar mi CV...»",
+                "«Practiqué casos reales y preparé respuestas...»",
+                "«En dos meses logré mi primer trabajo junior.»"
+            ],
+            2: [
+                "«Trabajé 20 años en una fábrica...»",
+                "«Decidí reinventarme a los 42 años...»",
+                "«Estudié desarrollo web por las noches...»",
+                "«Hoy trabajo remoto y soy más feliz.»"
+            ],
+            3: [
+                "«Quería montar mi propio negocio...»",
+                "«Desde el inicio, respeté derechos laborales...»",
+                "«Mis empleados están motivados y comprometidos...»",
+                "«Resulta que la ética también es rentable.»"
+            ]
+        };
+
+        const subtitleIntervals = {};
+
+        function startSubtitles(card) {
+            const storyId = card.getAttribute("data-story-id");
+            const lines = subtitleData[storyId];
+            if (!lines) return;
+            const subtitleEl = card.querySelector(".subtitle-text");
+            if (!subtitleEl) return;
+
+            let index = 0;
+            subtitleEl.textContent = lines[0];
+            card.classList.add("is-playing");
+
+            if (subtitleIntervals[storyId]) clearInterval(subtitleIntervals[storyId]);
+            subtitleIntervals[storyId] = setInterval(() => {
+                index = (index + 1) % lines.length;
+                subtitleEl.textContent = lines[index];
+            }, 4000);
+        }
+
+        function stopSubtitles(card) {
+            const storyId = card.getAttribute("data-story-id");
+            card.classList.remove("is-playing");
+            if (subtitleIntervals[storyId]) {
+                clearInterval(subtitleIntervals[storyId]);
+                delete subtitleIntervals[storyId];
+            }
+            const subtitleEl = card.querySelector(".subtitle-text");
+            if (subtitleEl) subtitleEl.textContent = "";
+        }
+
+        playButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const card = button.closest(".story-card");
+                if (!card) return;
+
+                if (card.classList.contains("is-playing")) {
+                    stopSubtitles(card);
+                    showToast("Reproducción pausada.");
+                    return;
+                }
+
+                /* Stop any other playing card */
+                document.querySelectorAll(".story-card.is-playing").forEach((c) => stopSubtitles(c));
+
+                const subtitlesEnabled = getStorage("subtitles") === "true" ||
+                    card.querySelector('.cc-toggle[aria-pressed="true"]') !== null;
+
+                if (subtitlesEnabled) {
+                    startSubtitles(card);
+                    showToast("Reproduciendo historia con subtítulos.");
+                } else {
+                    showToast("Reproduciendo historia. Tienes transcripción disponible.");
+                }
+            });
+        });
+
+        /* ── Botón CC toggle por tarjeta ────────────────────────────── */
+        const ccToggles = document.querySelectorAll(".cc-toggle");
+        ccToggles.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const pressed = btn.getAttribute("aria-pressed") === "true";
+                btn.setAttribute("aria-pressed", pressed ? "false" : "true");
+                btn.setAttribute("aria-label", pressed ? "Activar subtítulos" : "Desactivar subtítulos");
+
+                const card = btn.closest(".story-card");
+                if (card && card.classList.contains("is-playing")) {
+                    if (pressed) {
+                        stopSubtitles(card);
+                        showToast("Subtítulos desactivados.");
+                    } else {
+                        startSubtitles(card);
+                        showToast("Subtítulos activados.");
+                    }
+                } else {
+                    showToast(pressed ? "Subtítulos desactivados para esta historia." : "Subtítulos activados para esta historia.");
+                }
+            });
+        });
     }
 
     function setupActionsPage() {
@@ -449,12 +629,43 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => { closeModal(jobDetailModal); closeModal(jobsModal); }, 1500);
         });
 
-        searchInput?.addEventListener("keydown", (e) => {
-            if (e.key !== "Enter") return;
-            e.preventDefault();
-            const query = searchInput.value.trim();
-            if (!query) return;
-            withSpinner(() => showToast(`${state.locale === "es" ? "Buscando" : "Searching"}: "${query}"`));
+        let searchTimeout;
+        const searchIcon = document.getElementById("search-icon");
+        const filterableElements = document.querySelectorAll(".rights-card, .alert-card, .job-item");
+
+        searchInput?.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (searchIcon) {
+                searchIcon.className = "ph ph-spinner search-icon spinning";
+                searchIcon.setAttribute("aria-hidden", "false");
+                searchIcon.setAttribute("aria-label", "Buscando...");
+            }
+
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                if (searchIcon) {
+                    searchIcon.className = "ph ph-magnifying-glass search-icon";
+                    searchIcon.setAttribute("aria-hidden", "true");
+                    searchIcon.removeAttribute("aria-label");
+                }
+
+                filterableElements.forEach(el => {
+                    const text = el.textContent.toLowerCase();
+                    if (query === "" || text.includes(query)) {
+                        el.style.display = "";
+                    } else {
+                        el.style.display = "none";
+                    }
+                });
+
+                const jobsSection = document.querySelector(".jobs-card")?.closest(".section");
+                if (jobsSection) {
+                    const anyJobVisible = Array.from(document.querySelectorAll(".jobs-card .job-item"))
+                        .some(job => job.style.display !== "none");
+                    jobsSection.style.display = (query !== "" && !anyJobVisible) ? "none" : "";
+                }
+            }, 400);
         });
 
         refs.bellButton?.addEventListener("click", () => {
@@ -507,7 +718,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const xpButtons = document.querySelectorAll(".quickwin-xp[data-xp]");
         const questionTitle = document.getElementById("question-title");
         const quizCounter = document.getElementById("quiz-counter");
-        const nextQuestionButton = document.getElementById("next-question");
+        const prevQuestionBtn = document.getElementById("prev-question-btn");
+        const nextQuestionBtn = document.getElementById("next-question-btn");
+        const submitAnswerBtn = document.getElementById("submit-answer");
+        const triviaFeedback = document.getElementById("trivia-feedback");
+        const triviaFeedbackText = document.getElementById("trivia-feedback-text");
+        const retryAnswerBtn = document.getElementById("retry-answer");
+        const continueAnswerBtn = document.getElementById("continue-answer");
         const quizCard = document.querySelector(".quiz");
         const weeklyModal = document.getElementById("weekly-modal");
         const modalCloseButtons = document.querySelectorAll("[data-close='true']");
@@ -541,6 +758,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const percentage = Math.min((state.xpCurrent / state.xpTotal) * 100, 100);
             progressFill.style.width = `${percentage}%`;
             progressTrack.setAttribute("aria-valuenow", `${state.xpCurrent}`);
+            
+            xpCurrentEl.classList.remove("xp-bump");
+            void xpCurrentEl.offsetWidth;
+            xpCurrentEl.classList.add("xp-bump");
+            
             if (state.xpCurrent >= state.xpTotal && !state.maxXpShown) showLevelUp();
         }
 
@@ -589,16 +811,20 @@ document.addEventListener("DOMContentLoaded", () => {
             simCounter.textContent = `${state.locale === "en" ? "Decision" : "Decision"} ${weeklyState.stepIndex + 1} ${state.locale === "en" ? "of" : "de"} ${weeklySteps.length}`;
             simQuestion.textContent = current.question;
             simActions.innerHTML = "";
-            current.options.forEach((option) => {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "step-choice";
-                button.textContent = option.label;
-                button.addEventListener("click", () => {
-                    weeklyState.planet = clamp(weeklyState.planet + option.impact.planet);
-                    weeklyState.people = clamp(weeklyState.people + option.impact.people);
-                    weeklyState.profit = clamp(weeklyState.profit + option.impact.profit);
-                    showToast(getImpactMessage(option.impact));
+
+            const simSubmitContainer = document.getElementById("sim-submit-container");
+            const simSubmitBtn = document.getElementById("sim-submit");
+            if (simSubmitContainer) simSubmitContainer.style.display = "none";
+            
+            let selectedOption = null;
+
+            if (simSubmitBtn) {
+                simSubmitBtn.onclick = () => {
+                    if (!selectedOption) return;
+                    weeklyState.planet = clamp(weeklyState.planet + selectedOption.impact.planet);
+                    weeklyState.people = clamp(weeklyState.people + selectedOption.impact.people);
+                    weeklyState.profit = clamp(weeklyState.profit + selectedOption.impact.profit);
+                    showToast(getImpactMessage(selectedOption.impact));
                     weeklyState.stepIndex += 1;
                     if (weeklyState.stepIndex >= weeklySteps.length) {
                         simStep.hidden = true;
@@ -607,6 +833,26 @@ document.addEventListener("DOMContentLoaded", () => {
                     } else {
                         renderWeeklyStep();
                     }
+                };
+            }
+
+            current.options.forEach((option) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "step-choice";
+                button.textContent = option.label;
+                button.addEventListener("click", () => {
+                    const allButtons = simActions.querySelectorAll(".step-choice");
+                    allButtons.forEach(btn => {
+                        btn.style.borderColor = "";
+                        btn.style.backgroundColor = "";
+                        btn.style.color = "";
+                    });
+                    button.style.borderColor = "var(--accent)";
+                    button.style.backgroundColor = "var(--accent-soft)";
+                    button.style.color = "var(--accent-dark)";
+                    selectedOption = option;
+                    if (simSubmitContainer) simSubmitContainer.style.display = "block";
                 });
                 simActions.appendChild(button);
             });
@@ -649,6 +895,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const answeredMap = getAnsweredMap();
             const answerState = answeredMap[state.quizIndex];
             const isLocked = Boolean(answerState);
+            
+            state.answer = null;
+            if (submitAnswerBtn) {
+                submitAnswerBtn.disabled = true;
+                submitAnswerBtn.hidden = isLocked;
+            }
+            if (triviaFeedback) triviaFeedback.hidden = true;
+            if (retryAnswerBtn) retryAnswerBtn.hidden = true;
+            if (continueAnswerBtn) continueAnswerBtn.hidden = true;
+
             questionTitle.textContent = question.question;
             quizCounter.textContent = `${state.locale === "en" ? "Question" : "Pregunta"} ${state.quizIndex + 1}/${quizSet.length}`;
             answers.forEach((answerEl, index) => {
@@ -660,19 +916,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 answerEl.disabled = isLocked;
                 answerEl.classList.remove("is-correct", "is-incorrect", "is-revealed");
             });
-            if (!isLocked) { hint.classList.remove("hint-success", "hint-error"); hint.textContent = ""; return; }
+            
+            if (!isLocked) {
+                if (hint) { hint.classList.remove("hint-success", "hint-error"); hint.textContent = ""; }
+                return;
+            }
+            
             const selectedIndex = answerState.selectedIndex;
-            const correctIndex = question.correctIndex;
             answers.forEach((answerEl, index) => {
                 if (index === selectedIndex) {
                     answerEl.setAttribute("aria-checked", "true");
                     answerEl.classList.add(answerState.correct ? "is-correct" : "is-incorrect");
                 }
-                if (index === correctIndex && !answerState.correct) answerEl.classList.add("is-revealed");
             });
-            hint.classList.remove("hint-success", "hint-error");
-            if (answerState.correct) { hint.classList.add("hint-success"); hint.textContent = state.locale === "en" ? "Already correct. Move to the next one." : "Ya la acertaste. Puedes pasar a la siguiente."; }
-            else { hint.classList.add("hint-error"); hint.textContent = state.locale === "en" ? "Already answered. Review the correct one and continue." : "Ya respondida. Revisa la correcta y continúa."; }
+            
+            if (hint) { hint.classList.remove("hint-success", "hint-error"); hint.textContent = ""; }
+            
+            if (triviaFeedback) {
+                triviaFeedback.hidden = false;
+                if (answerState.correct) {
+                    triviaFeedback.className = "trivia-feedback feedback-success";
+                    triviaFeedbackText.textContent = state.locale === "en" ? "Already correct. Move to the next one." : "Ya la acertaste. Puedes pasar a la siguiente.";
+                    if (continueAnswerBtn) continueAnswerBtn.hidden = false;
+                } else {
+                    triviaFeedback.className = "trivia-feedback feedback-error";
+                    triviaFeedbackText.textContent = state.locale === "en" ? "Already answered incorrectly." : "Ya respondiste incorrectamente.";
+                    if (retryAnswerBtn) retryAnswerBtn.hidden = false;
+                }
+            }
         }
 
         function changeQuestion(direction) { const quizSet = getCurrentQuizSet(); state.quizIndex = (state.quizIndex + direction + quizSet.length) % quizSet.length; renderQuestion(); }
@@ -680,37 +951,79 @@ document.addEventListener("DOMContentLoaded", () => {
         function handleAnswerClick(event) {
             const button = event.currentTarget;
             const value = Number.parseInt(button.dataset.answer, 10);
-            const quizSet = getCurrentQuizSet();
-            const question = quizSet[state.quizIndex];
             const answeredMap = getAnsweredMap();
-            if (answeredMap[state.quizIndex]) { hint.textContent = state.locale === "en" ? "You already answered this question." : "Ya respondiste esta pregunta."; showToast(hint.textContent); return; }
+            if (answeredMap[state.quizIndex]) { 
+                if (hint) {
+                    hint.textContent = state.locale === "en" ? "You already answered this question." : "Ya respondiste esta pregunta."; 
+                    showToast(hint.textContent); 
+                }
+                return; 
+            }
             answers.forEach((item) => item.setAttribute("aria-checked", "false"));
             button.setAttribute("aria-checked", "true");
             state.answer = value;
-            if (!question) return;
-            if (value === question.correctIndex) {
-                const xpGain = question.xp || 0;
-                state.xpCurrent = Math.min(state.xpCurrent + xpGain, state.xpTotal);
-                const message = `${state.locale === "en" ? "Correct" : "Correcto"}. +${xpGain} XP`;
-                hint.classList.remove("hint-error");
-                hint.classList.add("hint-success");
-                hint.textContent = message;
-                showToast(message);
-                updateProgress();
-                answeredMap[state.quizIndex] = { correct: true, selectedIndex: value };
-                renderQuestion();
-                window.clearTimeout(handleAnswerClick.advanceId);
-                handleAnswerClick.advanceId = window.setTimeout(() => changeQuestion(1), 900);
-            } else {
-                const incorrectMessage = state.locale === "en" ? "Incorrect answer. Try another." : "Respuesta incorrecta. Prueba otra.";
-                const revealMessage = (state.locale === "en" ? "The correct answer is: " : "La respuesta correcta es: ") + question.options[question.correctIndex];
-                hint.classList.remove("hint-success");
-                hint.classList.add("hint-error");
-                hint.textContent = `${incorrectMessage} ${revealMessage}`;
-                showToast(revealMessage);
-                answeredMap[state.quizIndex] = { correct: false, selectedIndex: value };
-                renderQuestion();
-            }
+            if (submitAnswerBtn) submitAnswerBtn.disabled = false;
+        }
+
+        if (submitAnswerBtn) {
+            submitAnswerBtn.addEventListener("click", () => {
+                if (state.answer === null) return;
+                const quizSet = getCurrentQuizSet();
+                const question = quizSet[state.quizIndex];
+                const answeredMap = getAnsweredMap();
+                
+                submitAnswerBtn.hidden = true;
+                if (triviaFeedback) triviaFeedback.hidden = false;
+                
+                if (state.answer === question.correctIndex) {
+                    const xpGain = question.xp || 0;
+                    state.xpCurrent = Math.min(state.xpCurrent + xpGain, state.xpTotal);
+                    const message = `${state.locale === "en" ? "Correct" : "Correcto"}. +${xpGain} XP`;
+                    if (triviaFeedback) triviaFeedback.className = "trivia-feedback feedback-success";
+                    if (triviaFeedbackText) triviaFeedbackText.textContent = message;
+                    if (continueAnswerBtn) continueAnswerBtn.hidden = false;
+                    if (retryAnswerBtn) retryAnswerBtn.hidden = true;
+                    showToast(message);
+                    updateProgress();
+                    answeredMap[state.quizIndex] = { correct: true, selectedIndex: state.answer };
+                    
+                    answers.forEach((answerEl, index) => {
+                        if (index === state.answer) answerEl.classList.add("is-correct");
+                        answerEl.disabled = true;
+                    });
+                } else {
+                    const incorrectMessage = state.locale === "en" ? "Incorrect answer. Try again." : "Respuesta incorrecta. Inténtalo de nuevo.";
+                    if (triviaFeedback) triviaFeedback.className = "trivia-feedback feedback-error";
+                    if (triviaFeedbackText) triviaFeedbackText.textContent = incorrectMessage;
+                    if (retryAnswerBtn) retryAnswerBtn.hidden = false;
+                    if (continueAnswerBtn) continueAnswerBtn.hidden = true;
+                    
+                    answers.forEach((answerEl, index) => {
+                        if (index === state.answer) answerEl.classList.add("is-incorrect");
+                        answerEl.disabled = true;
+                    });
+                }
+            });
+        }
+        
+        if (retryAnswerBtn) {
+            retryAnswerBtn.addEventListener("click", () => {
+                if (triviaFeedback) triviaFeedback.hidden = true;
+                if (submitAnswerBtn) {
+                    submitAnswerBtn.hidden = false;
+                    submitAnswerBtn.disabled = true;
+                }
+                state.answer = null;
+                answers.forEach((answerEl) => {
+                    answerEl.setAttribute("aria-checked", "false");
+                    answerEl.classList.remove("is-incorrect");
+                    answerEl.disabled = false;
+                });
+            });
+        }
+        
+        if (continueAnswerBtn) {
+            continueAnswerBtn.addEventListener("click", () => changeQuestion(1));
         }
 
         function showLevelUp() {
@@ -759,7 +1072,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !weeklyModal.hidden) closeWeeklyModal(); });
         simClaim?.addEventListener("click", () => { if (weeklyState.completed || isWeeklyLocked()) { closeWeeklyModal(); return; } weeklyState.completed = true; state.xpCurrent = Math.min(state.xpCurrent + 100, state.xpTotal); updateProgress(); setWeeklyCompletion(); simClaim.hidden = true; updateWeeklyCtaState(); showToast(state.locale === "en" ? "Weekly challenge completed. +100 XP" : "Reto semanal completado. +100 XP"); });
         simReset?.addEventListener("click", () => { resetWeeklyCompletion(); openWeeklyModal(); });
-        nextQuestionButton?.addEventListener("click", () => changeQuestion(1));
+        prevQuestionBtn?.addEventListener("click", () => changeQuestion(-1));
+        nextQuestionBtn?.addEventListener("click", () => changeQuestion(1));
         if (quizCard) {
             let swipeStartX = null;
             quizCard.addEventListener("pointerdown", (event) => { swipeStartX = event.clientX; });

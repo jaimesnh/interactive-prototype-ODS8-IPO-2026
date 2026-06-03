@@ -40,7 +40,7 @@
                             <h2 id="weekly-challenge" data-i18n="hero.title">Green CEO</h2>
                             <p class="muted" data-i18n="hero.description">Equilibra beneficio y planeta en este simulador inmersivo.</p>
                         </div>
-                        <button class="cta" type="button" id="play-now">
+                        <button class="cta" type="button" id="play-now" aria-label="Jugar ahora al reto semanal">
                             <span class="cta-icon" aria-hidden="true">▶</span>
                             <span data-i18n="hero.cta">Jugar ahora</span>
                         </button>
@@ -48,21 +48,21 @@
                     <div class="hero-glow" aria-hidden="true"></div>
                 </section>
 
-                <!-- Progreso XP -->
+                <!-- Progreso Puntos -->
                 <section class="card progress" aria-labelledby="progress-title">
                     <div class="progress-header">
                         <div>
                             <p class="eyebrow" data-i18n="progress.label">Tu progreso</p>
                             <h3 id="progress-title" aria-live="polite">
                                 <span id="xp-current">750</span> / <span id="xp-total">1000</span>
-                                <span class="unit">XP</span>
+                                <span class="unit">Puntos</span>
                             </h3>
                         </div>
                         <button class="chip" type="button" id="bonus-xp" aria-pressed="false">
-                            <span data-i18n="progress.bonus">+250 XP para Oro</span>
+                            <span data-i18n="progress.bonus">+250 Puntos para Oro</span>
                         </button>
                     </div>
-                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="750">
+                    <div class="progress-track" role="progressbar" aria-labelledby="progress-title" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="750">
                         <div class="progress-fill" id="progress-fill"></div>
                     </div>
                 </section>
@@ -94,9 +94,27 @@
                                 <span>48</span> <span class="muted">Horas</span>
                             </button>
                         </div>
+                        <button class="cta" type="button" id="submit-answer" disabled style="width: 100%; margin-top: 14px;">
+                            <span data-i18n="trivia.submit">Enviar respuesta</span>
+                        </button>
+                        <div id="trivia-feedback" class="trivia-feedback" hidden aria-live="polite">
+                            <p id="trivia-feedback-text"></p>
+                            <div class="trivia-feedback-actions">
+                                <button class="ghost" type="button" id="retry-answer" hidden>Reintentar</button>
+                                <button class="cta" type="button" id="continue-answer" hidden>Siguiente</button>
+                            </div>
+                        </div>
                         <p id="answer-hint" class="hint" aria-live="polite"></p>
                     </div>
-                    <button class="swipe" type="button" id="next-question">Desliza para la siguiente pregunta</button>
+                    <div class="trivia-navigation">
+                        <button class="icon-button" type="button" id="prev-question-btn" aria-label="Pregunta anterior">
+                            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="swipe-text" id="swipe-text" data-i18n="cuestionario.swipe">Desliza para la siguiente pregunta</span>
+                        <button class="icon-button" type="button" id="next-question-btn" aria-label="Siguiente pregunta">
+                            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </section>
 
                 <!-- Logros rápidos -->
@@ -111,7 +129,7 @@
                                 <h4>Corre la voz</h4>
                                 <p class="muted">Comparte tu puntuación de impacto</p>
                             </div>
-                            <button class="quickwin-xp" type="button" data-xp="50">+50 XP</button>
+                            <button class="quickwin-xp" type="button" data-xp="50">+50 Puntos</button>
                         </div>
                         <div class="quickwin-divider" aria-hidden="true"></div>
                         <div class="quickwin-item subdued">
@@ -128,19 +146,19 @@
 
             <nav class="bottom-nav" aria-label="Principal">
                 <a href="feed.html" class="nav-item" aria-label="Inicio" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true"><i class="ph ph-house"></i></span>
                     <span class="nav-label" data-i18n="nav.home">Inicio</span>
                 </a>
                 <a href="actions.html" class="nav-item" aria-label="Acción" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true"><i class="ph ph-briefcase"></i></span>
                     <span class="nav-label" data-i18n="nav.action">Acción</span>
                 </a>
                 <button class="nav-item active" type="button" aria-label="Retos" aria-current="page">
-                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    <span class="nav-icon" aria-hidden="true"><i class="ph ph-target"></i></span>
                     <span class="nav-label" data-i18n="nav.challenges">Retos</span>
                 </button>
                 <a href="profile.html" class="nav-item" aria-label="Perfil" style="text-decoration: none">
-                    <span class="nav-icon" aria-hidden="true">☺</span>
+                    <span class="nav-icon" aria-hidden="true"><i class="ph ph-user"></i></span>
                     <span class="nav-label" data-i18n="nav.profile">Perfil</span>
                 </a>
             </nav>
@@ -253,11 +271,14 @@
                         <button class="step-choice" type="button" data-impact="planet:12,people:6,profit:-8">Mantener el cambio</button>
                         <button class="step-choice" type="button" data-impact="planet:-6,people:-4,profit:10">Volver al proveedor anterior</button>
                     </div>
+                    <div id="sim-submit-container" style="display: none; margin-top: 14px; text-align: center;">
+                        <button type="button" class="cta" id="sim-submit" style="width: 100%; justify-content: center;">Enviar respuesta</button>
+                    </div>
                 </div>
                 <div class="sim-result" id="sim-result" hidden>
                     <h3>Resumen</h3>
                     <p id="sim-summary">Has equilibrado los tres pilares con decisiones responsables.</p>
-                    <button class="cta" type="button" id="sim-claim">Reclamar +100 XP</button>
+                    <button class="cta" type="button" id="sim-claim">Reclamar +100 Puntos</button>
                     <button class="step-choice" type="button" id="sim-reset">Reiniciar reto</button>
                 </div>
             </div>
@@ -268,7 +289,7 @@
             <div class="levelup-badge" role="status">
                 <span class="levelup-emoji">🎉</span>
                 <h3>¡Nivel completado!</h3>
-                <p>Has alcanzado el máximo de XP. ¡Eres un Defensor Pro!</p>
+                <p>Has alcanzado el máximo de Puntos. ¡Eres un Defensor Pro!</p>
             </div>
         </div>
     </body>

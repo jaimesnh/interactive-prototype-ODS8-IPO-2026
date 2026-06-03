@@ -1,47 +1,49 @@
-# 🌱 Interactive Prototype — ODS 8 | IPO 2026
+# 🌱 Prototipo Interactivo — ODS 8 | IPO 2026
 
-An interactive web prototype developed for the **Interaction and Usability Design (IPO)** course at the University, focused on **SDG 8 — Decent Work and Economic Growth**.
+Un prototipo web interactivo desarrollado para la asignatura de **Interacción y Diseño de Usabilidad (IPO)** en la Universidad, centrado en el **ODS 8 — Trabajo Decente y Crecimiento Económico**.
 
-## 📋 Description
+## 📋 Descripción
 
-This prototype simulates a social platform that encourages users to adopt sustainable behaviors aligned with Sustainable Development Goal 8. It includes:
+Este prototipo simula una plataforma social que anima a los usuarios a adoptar comportamientos sostenibles alineados con el Objetivo de Desarrollo Sostenible 8. Incluye:
 
-- **Feed** — Main activity feed with posts and interactions
-- **Challenges** — Sustainability challenges users can join
-- **Actions** — Personal action tracking and logging
-- **Profile** — User profile and progress overview
+- **Inicio (Feed)** — Muro principal de actividad con publicaciones e interacciones
+- **Retos (Challenges)** — Retos de sostenibilidad a los que los usuarios pueden unirse
+- **Acción (Actions)** — Seguimiento y registro de acciones personales
+- **Perfil (Profile)** — Perfil de usuario y resumen de progreso
 
-## 🚀 How to Run
+## 🚀 Manual de instalación y acceso
 
-Simply open `index.html` in your browser. It will automatically redirect to the main feed page.
+No se requieren herramientas de compilación ni dependencias o servidores — el proyecto es puro HTML, CSS y JavaScript.
 
-No build tools or dependencies required — it's pure HTML, CSS, and JavaScript.
+1. Extrae o descarga los archivos del proyecto en tu dispositivo local.
+2. Haz doble clic sobre el archivo `index.html` para abrirlo directamente en tu navegador web preferido (por ejemplo, Google Chrome, Mozilla Firefox o Safari).
+3. El archivo `index.html` te redirigirá automáticamente a la página principal del prototipo (`pages/feed.html`), donde podrás interactuar con él.
 
-## 📁 Project Structure
+## 📁 Estructura del Proyecto
 
-```
+```text
 PrototipoExtraordinaria/
-├── index.html          # Entry point (auto-redirects to feed)
+├── index.html          # Punto de entrada (redirige automáticamente al inicio)
 ├── css/
-│   └── main.css        # Main stylesheet
+│   └── main.css        # Hoja de estilos principal
 ├── js/
-│   └── main.js         # Main JavaScript logic
+│   └── main.js         # Lógica principal de JavaScript
 ├── pages/
-│   ├── feed.html       # Main feed page
-│   ├── challenges.html # Challenges page
-│   ├── actions.html    # Actions page
-│   └── profile.html    # User profile page
-└── prototipo antiguo/  # Previous prototype version (archived)
+│   ├── feed.html       # Página principal (Inicio)
+│   ├── challenges.html # Página de retos
+│   ├── actions.html    # Página de acciones
+│   └── profile.html    # Página de perfil de usuario
+└── prototipo antiguo/  # Versión anterior del prototipo (archivada)
 ```
 
-## 🎓 Context
+## 🎓 Contexto
 
-- **Course**: Interaction and Usability Design (IPO)
-- **Year**: 2026
-- **SDG Focus**: Goal 8 — Decent Work and Economic Growth
-- **Type**: High-fidelity interactive prototype (Extraordinary call)
+- **Asignatura**: Interacción y Diseño de Usabilidad (IPO)
+- **Año**: 2026
+- **Foco ODS**: Objetivo 8 — Trabajo Decente y Crecimiento Económico
+- **Tipo**: Prototipo interactivo de alta fidelidad (Convocatoria Extraordinaria)
 
-## 🛠️ Technologies
+## 🛠️ Tecnologías
 
 - HTML5
 - CSS3 (Vanilla)

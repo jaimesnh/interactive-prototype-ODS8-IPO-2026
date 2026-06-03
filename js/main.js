@@ -15,8 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
         xpTotal: 1000,
         answer: null,
         bonusClaimed: false,
-        quizIndex: 0,
-        answeredByLocale: {},
+        quizIndex: parseInt(localStorage.getItem("quizIndex")) || 0,
+        answeredByLocale: JSON.parse(localStorage.getItem("answeredByLocale") || "{}"),
         maxXpShown: false,
         level: 12,
         weeklyCompletedAt: localStorage.getItem("weeklyChallengeCompletedAt") || null,
@@ -946,7 +946,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        function changeQuestion(direction) { const quizSet = getCurrentQuizSet(); state.quizIndex = (state.quizIndex + direction + quizSet.length) % quizSet.length; renderQuestion(); }
+        function changeQuestion(direction) { const quizSet = getCurrentQuizSet(); state.quizIndex = (state.quizIndex + direction + quizSet.length) % quizSet.length; setStorage("quizIndex", state.quizIndex); renderQuestion(); }
 
         function handleAnswerClick(event) {
             const button = event.currentTarget;
@@ -986,6 +986,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     showToast(message);
                     updateProgress();
                     answeredMap[state.quizIndex] = { correct: true, selectedIndex: state.answer };
+                    setStorage("answeredByLocale", JSON.stringify(state.answeredByLocale));
                     
                     answers.forEach((answerEl, index) => {
                         if (index === state.answer) answerEl.classList.add("is-correct");

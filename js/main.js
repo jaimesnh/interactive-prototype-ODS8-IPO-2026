@@ -635,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         searchInput?.addEventListener("input", () => {
             const query = searchInput.value.toLowerCase().trim();
-            
+
             if (searchIcon) {
                 searchIcon.className = "ph ph-spinner search-icon spinning";
                 searchIcon.setAttribute("aria-hidden", "false");
@@ -758,11 +758,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const percentage = Math.min((state.xpCurrent / state.xpTotal) * 100, 100);
             progressFill.style.width = `${percentage}%`;
             progressTrack.setAttribute("aria-valuenow", `${state.xpCurrent}`);
-            
+
             xpCurrentEl.classList.remove("xp-bump");
             void xpCurrentEl.offsetWidth;
             xpCurrentEl.classList.add("xp-bump");
-            
+
             if (state.xpCurrent >= state.xpTotal && !state.maxXpShown) showLevelUp();
         }
 
@@ -815,7 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const simSubmitContainer = document.getElementById("sim-submit-container");
             const simSubmitBtn = document.getElementById("sim-submit");
             if (simSubmitContainer) simSubmitContainer.style.display = "none";
-            
+
             let selectedOption = null;
 
             if (simSubmitBtn) {
@@ -895,7 +895,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const answeredMap = getAnsweredMap();
             const answerState = answeredMap[state.quizIndex];
             const isLocked = Boolean(answerState);
-            
+
             state.answer = null;
             if (submitAnswerBtn) {
                 submitAnswerBtn.disabled = true;
@@ -916,12 +916,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 answerEl.disabled = isLocked;
                 answerEl.classList.remove("is-correct", "is-incorrect", "is-revealed");
             });
-            
+
             if (!isLocked) {
                 if (hint) { hint.classList.remove("hint-success", "hint-error"); hint.textContent = ""; }
                 return;
             }
-            
+
             const selectedIndex = answerState.selectedIndex;
             answers.forEach((answerEl, index) => {
                 if (index === selectedIndex) {
@@ -929,9 +929,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     answerEl.classList.add(answerState.correct ? "is-correct" : "is-incorrect");
                 }
             });
-            
+
             if (hint) { hint.classList.remove("hint-success", "hint-error"); hint.textContent = ""; }
-            
+
             if (triviaFeedback) {
                 triviaFeedback.hidden = false;
                 if (answerState.correct) {
@@ -952,12 +952,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const button = event.currentTarget;
             const value = Number.parseInt(button.dataset.answer, 10);
             const answeredMap = getAnsweredMap();
-            if (answeredMap[state.quizIndex]) { 
+            if (answeredMap[state.quizIndex]) {
                 if (hint) {
-                    hint.textContent = state.locale === "en" ? "You already answered this question." : "Ya respondiste esta pregunta."; 
-                    showToast(hint.textContent); 
+                    hint.textContent = state.locale === "en" ? "You already answered this question." : "Ya respondiste esta pregunta.";
+                    showToast(hint.textContent);
                 }
-                return; 
+                return;
             }
             answers.forEach((item) => item.setAttribute("aria-checked", "false"));
             button.setAttribute("aria-checked", "true");
@@ -971,10 +971,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 const quizSet = getCurrentQuizSet();
                 const question = quizSet[state.quizIndex];
                 const answeredMap = getAnsweredMap();
-                
+
                 submitAnswerBtn.hidden = true;
                 if (triviaFeedback) triviaFeedback.hidden = false;
-                
+
                 if (state.answer === question.correctIndex) {
                     const xpGain = question.xp || 0;
                     state.xpCurrent = Math.min(state.xpCurrent + xpGain, state.xpTotal);
@@ -987,7 +987,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     updateProgress();
                     answeredMap[state.quizIndex] = { correct: true, selectedIndex: state.answer };
                     setStorage("answeredByLocale", JSON.stringify(state.answeredByLocale));
-                    
+
                     answers.forEach((answerEl, index) => {
                         if (index === state.answer) answerEl.classList.add("is-correct");
                         answerEl.disabled = true;
@@ -998,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (triviaFeedbackText) triviaFeedbackText.textContent = incorrectMessage;
                     if (retryAnswerBtn) retryAnswerBtn.hidden = false;
                     if (continueAnswerBtn) continueAnswerBtn.hidden = true;
-                    
+
                     answers.forEach((answerEl, index) => {
                         if (index === state.answer) answerEl.classList.add("is-incorrect");
                         answerEl.disabled = true;
@@ -1006,7 +1006,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         }
-        
+
         if (retryAnswerBtn) {
             retryAnswerBtn.addEventListener("click", () => {
                 if (triviaFeedback) triviaFeedback.hidden = true;
@@ -1022,7 +1022,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
         }
-        
+
         if (continueAnswerBtn) {
             continueAnswerBtn.addEventListener("click", () => changeQuestion(1));
         }
@@ -1181,7 +1181,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.querySelectorAll(".modal-backdrop").forEach((backdrop) => backdrop.addEventListener("click", () => closeProfileModal(backdrop.closest(".modal"))));
 
-        saveAccountBtn?.addEventListener("click", () => { triggerHaptic([30, 50, 30]); if (saveAccountBtn) { saveAccountBtn.textContent = "Guardado"; setTimeout(() => { saveAccountBtn.textContent = "Guardar cambios"; }, 1200); } closeProfileModal(accountModal); });
+        saveAccountBtn?.addEventListener("click", () => {
+            const nameInput = document.getElementById("account-name");
+            const emailInput = document.getElementById("account-email");
+            const nameError = document.getElementById("name-error");
+            const emailError = document.getElementById("email-error");
+
+            const name = nameInput ? nameInput.value.trim() : "";
+            const email = emailInput ? emailInput.value.trim() : "";
+
+            let hasError = false;
+
+            if (nameError) nameError.style.display = "none";
+            if (emailError) emailError.style.display = "none";
+            if (nameInput) nameInput.style.borderColor = "var(--border-color)";
+            if (emailInput) emailInput.style.borderColor = "var(--border-color)";
+
+            if (!name) {
+                if (nameError) { nameError.textContent = "El nombre no puede estar vacío."; nameError.style.display = "block"; }
+                if (nameInput) nameInput.style.borderColor = "var(--danger, #d32f2f)";
+                hasError = true;
+            }
+
+            if (!email) {
+                if (emailError) { emailError.textContent = "El correo electrónico no puede estar vacío."; emailError.style.display = "block"; }
+                if (emailInput) emailInput.style.borderColor = "var(--danger, #d32f2f)";
+                hasError = true;
+            }
+            if (!email.includes("@") || !email.includes(".")) {
+                if (emailError) { emailError.textContent = "Introduce un correo electrónico válido. Debe contener @ y ."; emailError.style.display = "block"; }
+                if (emailInput) emailInput.style.borderColor = "var(--danger, #d32f2f)";
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            triggerHaptic([30, 50, 30]);
+
+            const profileNameDisplay = document.getElementById("profile-name-display");
+            if (profileNameDisplay) {
+                profileNameDisplay.textContent = name;
+            }
+
+            if (saveAccountBtn) {
+                saveAccountBtn.textContent = "Guardado";
+                setTimeout(() => { saveAccountBtn.textContent = "Guardar cambios"; }, 1200);
+            }
+            closeProfileModal(accountModal);
+        });
 
         signOutBtn?.addEventListener("click", () => {
             triggerHaptic([30, 50, 30]);

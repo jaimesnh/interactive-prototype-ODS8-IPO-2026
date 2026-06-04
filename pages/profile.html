@@ -29,7 +29,7 @@
                 </button>
             </div>
             <div class="profile-info">
-                <h1>Alex Harrison</h1>
+                <h1 id="profile-name-display">Alex Harrison</h1>
                 <p>Miembro desde julio de 2023</p>
             </div>
         </header>
@@ -248,13 +248,15 @@
                     <label class="eyebrow" for="account-name" style="display: block; margin-bottom: 6px">Nombre
                         completo</label>
                     <input type="text" id="account-name" value="Alex Harrison"
-                        style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main)" />
+                        style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main); outline: none;" />
+                    <span id="name-error" style="color: var(--danger, #d32f2f); font-size: 12px; display: none; margin-top: 4px;"></span>
                 </div>
                 <div>
                     <label class="eyebrow" for="account-email" style="display: block; margin-bottom: 6px">Correo
                         electrónico</label>
                     <input type="email" id="account-email" value="alex.harrison@example.com"
-                        style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main)" />
+                        style="width: 100%; padding: 12px 14px; background: var(--gray-light); border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 14px; color: var(--text-main); outline: none;" />
+                    <span id="email-error" style="color: var(--danger, #d32f2f); font-size: 12px; display: none; margin-top: 4px;"></span>
                 </div>
                 <button class="cta" id="save-account-btn" type="button"
                     style="width: 100%; justify-content: center; margin-top: 8px">Guardar cambios</button>
